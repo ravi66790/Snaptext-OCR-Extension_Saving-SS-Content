@@ -1,0 +1,59 @@
+{
+  "manifest_version": 3,
+  "name": "SnapText OCR",
+  "version": "3.2.0",
+  "description": "Capture the visible tab, extract text from the screenshot, and copy it to the clipboard.",
+  "permissions": [
+    "activeTab",
+    "clipboardWrite",
+    "storage",
+    "scripting",
+    "downloads"
+  ],
+  "action": {
+    "default_title": "SnapText OCR",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "commands": {
+    "capture-full-fast": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+Y"
+      },
+      "description": "Capture visible screen (Fast)"
+    },
+    "capture-full-exact": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+U"
+      },
+      "description": "Capture visible screen (Exact)"
+    },
+    "capture-area-fast": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+K"
+      },
+      "description": "Select area to capture (Fast)"
+    },
+    "capture-area-exact": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+L"
+      },
+      "description": "Select area to capture (Exact)"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'; worker-src 'self'"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SnapText OCR</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="left-panel" aria-label="Capture controls">
+      <header class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" role="img">
+            <path d="M4 8.25A3.25 3.25 0 0 1 7.25 5h1.39c.43 0 .83-.22 1.06-.59l.42-.66A2.5 2.5 0 0 1 12.24 2.6h1.52a2.5 2.5 0 0 1 2.12 1.15l.42.66c.23.37.63.59 1.06.59h1.39A3.25 3.25 0 0 1 22 8.25v8.5A3.25 3.25 0 0 1 18.75 20H7.25A3.25 3.25 0 0 1 4 16.75v-8.5Z"/>
+            <path d="M13 16.25a4.25 4.25 0 1 0 0-8.5 4.25 4.25 0 0 0 0 8.5Z"/>
+            <path d="M2 10.25v7.5A4.25 4.25 0 0 0 6.25 22h10.5"/>
+          </svg>
+        </div>
+        <div>
+          <h1>SnapText</h1>
+          <p>Visible screen to clipboard</p>
+        </div>
+      </header>
+
+      <div class="action-grid">
+        <button id="captureBtn" class="capture-btn" type="button">
+          <span class="btn-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M4 7.75A2.75 2.75 0 0 1 6.75 5h2.03c.42 0 .8-.24.98-.62l.34-.7A2.15 2.15 0 0 1 12.04 2.5h1.92c.83 0 1.59.47 1.95 1.18l.33.7c.19.38.57.62.99.62h2.02A2.75 2.75 0 0 1 22 7.75v9.5A2.75 2.75 0 0 1 19.25 20H6.75A2.75 2.75 0 0 1 4 17.25v-9.5Z" />
+              <path d="M13 16.25a4.25 4.25 0 1 0 0-8.5 4.25 4.25 0 0 0 0 8.5Z"/>
+            </svg>
+          </span>
+          Capture Screen
+        </button>
+        <button id="areaBtn" class="area-btn" type="button">
+          <span class="btn-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M4 7V4h3"/>
+              <path d="M17 4h3v3"/>
+              <path d="M20 17v3h-3"/>
+              <path d="M7 20H4v-3"/>
+              <path d="M8 8h8v8H8z"/>
+            </svg>
+          </span>
+          Capture Area
+        </button>
+        <div class="mode-toggle" role="group" aria-label="Text recognition mode">
+          <input id="fastMode" type="radio" name="captureMode" value="fast" checked>
+          <label for="fastMode">Fast</label>
+          <input id="exactMode" type="radio" name="captureMode" value="exact">
+          <label for="exactMode">Exact</label>
+        </div>
+      </div>
+
+      <div class="preview-card">
+        <div class="preview-topline">
+          <span>Screenshot Preview</span>
+          <small id="captureMeta">Waiting</small>
+        </div>
+        <div class="screenshot-actions">
+          <button id="openImageBtn" class="ghost-btn" type="button" hidden>Open saved screenshot</button>
+        </div>
+        <div class="preview-frame" id="previewFrame">
+          <img id="previewImage" alt="Captured screenshot preview">
+          <div id="selectionBox" class="selection-box" hidden></div>
+          <div class="empty-preview" id="emptyPreview">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 5.75A1.75 1.75 0 0 1 5.75 4h12.5A1.75 1.75 0 0 1 20 5.75v12.5A1.75 1.75 0 0 1 18.25 20H5.75A1.75 1.75 0 0 1 4 18.25V5.75Z"/>
+              <path d="m4.75 17.25 4.1-4.1a1.25 1.25 0 0 1 1.77 0l1.1 1.1 2.72-2.72a1.25 1.25 0 0 1 1.77 0l3.04 3.04"/>
+              <path d="M8.5 9.25h.01"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="hint-row">
+        <span id="statusDot" class="status-dot"></span>
+        <p id="statusText">Ready to capture the active tab.</p>
+      </div>
+    </section>
+
+    <section class="right-panel" aria-label="Extracted content">
+      <div class="hub-header">
+        <div>
+          <p class="eyebrow">Intelligent Output Box</p>
+          <h2>Extracted Content Hub</h2>
+        </div>
+        <span id="copyBadge" class="copy-badge" aria-live="polite">Copied to Clipboard!</span>
+      </div>
+
+      <div class="output-box">
+        <div id="loader" class="loader" hidden>
+          <span></span>
+          <p>Processing...</p>
+        </div>
+        <textarea id="outputText" spellcheck="false" placeholder="Extracted text will appear here in real time." aria-label="Extracted text"></textarea>
+      </div>
+
+      <div class="summary-box">
+        <div class="summary-header">
+          <span>AI Summary</span>
+          <small id="summaryMeta">Waiting</small>
+        </div>
+        <div id="summaryText" class="summary-text">A short smart summary will appear here after extraction.</div>
+      </div>
+
+      <footer class="output-footer">
+        <span id="charCount">0 characters</span>
+        <button id="copyBtn" class="ghost-btn" type="button">Copy Again</button>
+      </footer>
+    </section>
+  </main>
+
+  <script src="vendor/tesseract/tesseract.min.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
